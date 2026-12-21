@@ -1,0 +1,6 @@
+work_order_id,plant_spur,foreman_name,foreman_phone,ties_installed
+wo-1001,Geismar_Spur_A,Marcus Bell,225-555-0141,40
+WO-1002,Geismar_Spur_A,Marcus Bell,225-555-0141,25
+WO-1002,Geismar_Spur_A,Marcus Bell,225-555-0141,25
+WO-1003,Plaquemine_Lead_2,Devon Brooks,225-555-0198,60
+WO-1004,BatonRouge_Yard_4,Marcus Bell,225-555-0141,0
