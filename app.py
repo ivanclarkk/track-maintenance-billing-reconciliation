@@ -129,17 +129,22 @@ if st.button("Run Reconciliation Audit", type="primary"):
     st.subheader("Flagged Revenue Exceptions (Preview)")
     st.dataframe(exceptions.head(5), use_container_width=True)
 
-    unlock_full = st.checkbox("Auditor Mode: Unlock Full exceptions.csv Download")
-    if unlock_full:
-        csv_buffer = io.StringIO()
-        exceptions.to_csv(csv_buffer, index=False)
-        st.download_button(
-            label="Download Complete exceptions.csv",
-            data=csv_buffer.getvalue(),
-            file_name="exceptions.csv",
-            mime="text/csv",
-        )
-    else:
-        st.warning(
-            "Full exception report locked. Contact Ivan Da’Shawn Clark (ivanclark445@gmail.com | 225-450-4571) to unlock the complete audit export or schedule a recurring reconciliation pipeline."
-        )
+    st.link_button(
+        "Pay $495 to Unlock Complete exceptions.csv Report",
+        "https://payhip.com/b/Z5koa",
+        type="primary",
+    )
+    st.caption(
+        "Need a recurring weekly or monthly reconciliation pipeline? Contact Ivan Da’Shawn Clark at ivanclark445@gmail.com or 225-450-4571."
+    )
+
+    with st.expander("Auditor Mode (Internal Delivery)"):
+        if st.checkbox("Unlock Full exceptions.csv Download"):
+            csv_buffer = io.StringIO()
+            exceptions.to_csv(csv_buffer, index=False)
+            st.download_button(
+                label="Download Complete exceptions.csv",
+                data=csv_buffer.getvalue(),
+                file_name="exceptions.csv",
+                mime="text/csv",
+            )
